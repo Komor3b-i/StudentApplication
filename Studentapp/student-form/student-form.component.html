@@ -1,0 +1,30 @@
+<div>
+ <form>
+ <label for="studentId">Student ID:</label>
+ <input id="studentId" [(ngModel)]="student.studentId" name="studentId"
+type="text" />
+ <label for="firstName">First Name:</label>
+ <input id="firstName" [(ngModel)]="student.firstName" name="firstName"
+type="text" />
+ <label for="middleName">Middle Name (Optional):</label>
+ <input id="middleName" [(ngModel)]="student.middleName" name="middleName"
+type="text" />
+ <label for="lastName">Last Name:</label>
+ <input id="lastName" [(ngModel)]="student.lastName" name="lastName"
+type="text" />
+ <label for="college">College:</label>
+ <select id="college" [(ngModel)]="student.collegeId" name="collegeId"
+(change)="onCollegeChange()">
+ <option *ngFor="let college of colleges" [value]="college.collegeId">
+ {{ college.collegeName }}
+ </option>
+ </select>
+ <label for="program">Program:</label>
+ <select id="program" [(ngModel)]="student.programId" name="programId">
+ <option *ngFor="let program of programs" [value]="program.programId">
+ {{ program.programName }}
+ </option>
+ </select>
+ <button type="button" (click)="addStudent()">Add Student</button>
+ </form>
+</div>
